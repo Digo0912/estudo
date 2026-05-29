@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedUFRGS Cronos - Sistema de Estudos para Medicina UFRGS</title>
+  <meta name="description" content="Um sistema de cronograma de estudos de alta performance de 6 meses para passar em Medicina na UFRGS.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="glass-panel">
+    <div class="logo-container">
+      <div class="logo-icon">M</div>
+      <div class="logo-text">
+        <h1>MedUFRGS Cronos</h1>
+        <span>Medicina UFRGS 2026 🩺</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="cronograma">
+        📅 Cronograma
+      </button>
+      <button class="tab-btn" data-tab="simulados">
+        📊 Simulados
+      </button>
+      <button class="tab-btn" data-tab="literatura">
+        📚 Leituras Obrigatórias
+      </button>
+      <button class="tab-btn" data-tab="flashcards">
+        🎴 Flashcards
+      </button>
+      <button class="tab-btn" data-tab="topicos">
+        📈 Banco de Tópicos
+      </button>
+      <button class="tab-btn" data-tab="configuracoes">
+        ⚙️ Ajustes
+      </button>
+    </nav>
+  </header>
+
+  <!-- Dashboard Overview -->
+  <section class="dashboard-stats">
+    <!-- Stat 1: Overall Progress -->
+    <div class="stat-card glass-panel biologia">
+      <div class="stat-header">
+        <span>PROGRESSE GERAL</span>
+        <span>📈</span>
+      </div>
+      <div class="stat-value" id="general-progress-value">0%</div>
+      <div class="stat-sub" id="general-progress-sub">0 de 0 tópicos concluídos</div>
+      <div class="stat-progress-bar">
+        <div class="stat-progress-fill" id="general-progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Stat 2: Days Left -->
+    <div class="stat-card glass-panel cronos">
+      <div class="stat-header">
+        <span>TEMPO RESTANTE</span>
+        <span>⏳</span>
+      </div>
+      <div class="stat-value" id="days-remaining-value">-- dias</div>
+      <div class="stat-sub">Ciclo focado até 31 de Outubro</div>
+      <div class="stat-progress-bar">
+        <div class="stat-progress-fill" id="days-progress-bar-fill" style="width: 100%;"></div>
+      </div>
+    </div>
+
+    <!-- Stat 3: Flashcards Reviewed -->
+    <div class="stat-card glass-panel flashcards">
+      <div class="stat-header">
+        <span>FLASHCARDS REVISADOS</span>
+        <span>🎴</span>
+      </div>
+      <div class="stat-value" id="flashcards-count-value">0 / 0</div>
+      <div class="stat-sub" id="flashcards-success-sub">0% de acerto fácil</div>
+      <div class="stat-progress-bar">
+        <div class="stat-progress-fill" id="flashcards-progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Stat 4: Leituras Obrigatórias -->
+    <div class="stat-card glass-panel">
+      <div class="stat-header">
+        <span>LIVROS OBRIGATÓRIOS</span>
+        <span>📚</span>
+      </div>
+      <div class="stat-value" id="books-read-value">0%</div>
+      <div class="stat-sub" id="books-read-sub">0 de 12 livros concluídos</div>
+      <div class="stat-progress-bar">
+        <div class="stat-progress-fill" id="books-progress-bar-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main View Container -->
+  <main>
+
+    <!-- TAB 1: CRONOGRAMA -->
+    <div id="tab-cronograma" class="tab-content active">
+      <!-- Week Navigator -->
+      <div class="week-navigator-container">
+        <div class="week-nav-title">Navegar Semanas:</div>
+        <div class="week-pills-scroll" id="week-pills-container">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Calendar Grid (Mon to Fri) -->
+      <h3 style="margin-bottom: 1rem; color: white; font-family: 'Outfit', sans-serif;" id="selected-week-title">Semana 1 (01/Jun - 07/Jun)</h3>
+      <div class="calendar-grid" id="calendar-grid-container">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Weekend (Saturday & Sunday) -->
+      <div class="weekend-panel" id="weekend-panel-container">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Explanatory note about your daily routine & Strategic tips -->
+      <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <!-- Column 1: Routine Structure -->
+        <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); border-radius: var(--radius-md);" class="glass-panel">
+          <h4 style="color: white; margin-bottom: 0.5rem;">ℹ️ Estrutura da Sua Rotina Semanal</h4>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; margin: 0;">
+            Este cronograma organiza os conteúdos do edital da UFRGS de acordo com os seus blocos horários diários:
+            <br>
+            • <strong>Manhã (07:00 - 11:00)</strong>: Teoria e prática (Seg/Qui: Biologia, Ter/Sex: Português + Literatura/Redação, Qua: Química).
+            <br>
+            • <strong>Leitura (14:00 - 15:15)</strong>: Leitura ativa dos <strong>12 Livros Obrigatórios da UFRGS</strong>.
+            <br>
+            • <strong>Tarde (15:30 - 17:30)</strong>: Exatas e humanas (Seg: Matemática, Ter: Física, Qua: Geografia, Qui: História, Sex: Espanhol).
+            <br>
+            • <strong>Sábado</strong>: <strong>Simulados Completos</strong> da UFRGS e revisão detalhada de erros.
+            <br>
+            • <strong>Domingo</strong>: <strong>Descanso e Lazer</strong> integral para recarregar as energias.
+          </p>
+        </div>
+
+        <!-- Column 2: What to do when advancing -->
+        <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); border-radius: var(--radius-md);" class="glass-panel">
+          <h4 style="color: white; margin-bottom: 0.5rem;">💡 O que fazer se eu adiantar um tópico?</h4>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; margin: 0;">
+            Se você adiantou o estudo de um tópico da semana seguinte, no dia agendado originalmente para ele, siga a estratégia de alta performance:
+            <br>
+            • <strong>1. Revisão Ativa / Questões</strong>: Não deixe o horário vago. Faça 10 a 15 questões difíceis da UFRGS sobre o assunto ou revise seus flashcards.
+            <br>
+            • <strong>2. Aprofunde suas Fraquezas</strong>: Use o tempo para reforçar matérias em que você possui mais dificuldade (como exatas ou redação).
+            <br>
+            • <strong>3. Avance Ainda Mais</strong>: Se estiver seguro, marque o tópico como feito e adiante o próximo conteúdo do edital para aumentar sua margem de folga.
+            <br>
+            • <strong>4. Correção de Simulados</strong>: Analise erros anteriores deste tópico para certificar-se de que a memorização é de longo prazo.
+          </p>
+        </div>
+      </div>
+    </div>    <!-- TAB 6: SIMULADOS -->
+    <div id="tab-simulados" class="tab-content">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.8rem; color: white;">📊 Painel de Simulados e Controle de Tempo</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.25rem;">Gire o ciclo de provas oficiais da UFRGS! Treine com o cronômetro oficial de 5h30min e calcule suas pontuações ponderadas de acordo com os pesos específicos para Medicina.</p>
+      </div>
+
+      <div class="simulados-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+        <!-- Left side: Simulation Timer -->
+        <div class="glass-panel" style="padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; justify-content: center; min-height: 400px; text-align: center; position: relative;">
+          <h3 style="color: white; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; width: 100%;">⏱️ Cronômetro do Simulado UFRGS</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem;">Pratique o gerenciamento do seu tempo de prova (Dia 1 ou Dia 2) com foco total.</p>
+          
+          <div style="font-size: 4rem; font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--color-simulado); text-shadow: 0 0 25px rgba(239, 68, 68, 0.4); margin: 1rem 0;" id="sim-timer-display">05:30:00</div>
+          
+          <div style="display: flex; gap: 1rem; width: 100%; max-width: 320px;">
+            <button class="primary-btn" id="sim-timer-start-btn" style="flex: 1; background: linear-gradient(135deg, var(--color-biologia), #059669); border: none; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);">▶️ Iniciar</button>
+            <button class="primary-btn" id="sim-timer-pause-btn" style="flex: 1; background: var(--bg-tertiary); border: 1px solid var(--glass-border); display: none;">⏸️ Pausar</button>
+            <button class="primary-btn" id="sim-timer-reset-btn" style="flex: 1; background: var(--bg-secondary); border: 1px solid var(--glass-border);">🔄 Reiniciar</button>
+          </div>
+
+          <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">
+            💡 <em>Dica: O vestibular da UFRGS requer controle rígido de ritmo. Faça pausas estratégicas de água e lanche sem parar o cronômetro.</em>
+          </div>
+        </div>
+
+        <!-- Right side: Score Calculator & Registration -->
+        <div class="glass-panel" style="padding: 2rem; display: flex; flex-direction: column; gap: 1.2rem;">
+          <h3 style="color: white; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">🧮 Lançar Notas do Simulado Completo</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: -0.5rem;">Insira seus acertos em todas as 10 matérias para obter sua <strong>Média Harmônica UFRGS Medicina</strong> exata de vestibular.</p>
+          
+          <!-- Dynamic score inputs container -->
+          <div id="sim-inputs-container">
+            <!-- Rendered by JavaScript dynamically (Dia 1 & Dia 2 grouped) -->
+          </div>
+
+          <div style="margin-top: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-family: 'Outfit', sans-serif; font-size: 1.15rem; color: white;">
+              <span>Média Harmônica Ponderada UFRGS:</span>
+              <span id="sim-calculated-score" style="color: var(--color-biologia);">0.00 pts</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+              <span>Aproveitamento Médio:</span>
+              <span id="sim-calculated-pct">0%</span>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="sim-save-score-btn" style="width: 100%; margin-top: 0.5rem;">💾 Registrar Simulado Completo</button>
+        </div>
+      </div>
+
+      <!-- History of Mock Exams -->
+      <div class="glass-panel" style="margin-top: 2rem; padding: 2rem;">
+        <h3 style="color: white; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>📈 Histórico de Performance</span>
+          <span style="font-size: 0.95rem; font-weight: normal; color: var(--color-biologia);" id="sim-history-avg">Média Geral: --</span>
+        </h3>
+        
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;" id="sim-history-table">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--glass-border); color: white; font-family: 'Outfit', sans-serif;">
+                <th style="padding: 0.75rem;">Simulado</th>
+                <th style="padding: 0.75rem;">Dia</th>
+                <th style="padding: 0.75rem;">Pontuação Ponderada (Med)</th>
+                <th style="padding: 0.75rem;">Aproveitamento</th>
+                <th style="padding: 0.75rem;">Detalhamento Acertos (Matéria)</th>
+                <th style="padding: 0.75rem; text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="sim-history-list" style="color: var(--text-secondary);">
+              <!-- Rendered dynamically by JavaScript -->
+            </tbody>
+          </table>
+          <div id="no-sims-message" style="text-align: center; padding: 3rem 0; color: var(--text-muted); font-size: 0.95rem;">
+            📊 Nenhum simulado registrado no histórico. Realize um simulado ao sábado, lance as suas notas e registre para acompanhar sua evolução rumo à UFRGS!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LEITURAS OBRIGATÓRIAS -->
+    <div id="tab-literatura" class="tab-content">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.8rem; color: white;">📚 Estante de Leituras Obrigatórias UFRGS</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.25rem;">A prova de Literatura em Língua Portuguesa da UFRGS cobra de forma aprofundada a análise de 12 obras literárias recomendadas. Registre seu progresso de leitura e escreva anotações essenciais para revisão abaixo.</p>
+      </div>
+
+      <div class="books-grid" id="books-grid-container">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+
+    <!-- TAB 3: FLASHCARDS -->
+    <div id="tab-flashcards" class="tab-content">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.8rem; color: white;">🎴 Flashcards Interativos</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.25rem;">Estude com repetição espaçada! Crie seus próprios flashcards para memorizar fórmulas, conceitos ou análises literárias da UFRGS de forma rápida e divertida.</p>
+      </div>
+
+      <div class="flashcards-container">
+        <!-- Creator Form -->
+        <div class="glass-panel flashcard-creator">
+          <h3 style="color: white; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Criação Rápida</h3>
+          
+          <form id="flashcard-form">
+            <div class="form-group">
+              <label for="fc-subject">Matéria:</label>
+              <select id="fc-subject" required>
+                <option value="Biologia">Biologia</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Português">Português</option>
+                <option value="Literatura">Literatura</option>
+                <option value="Redação">Redação</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+                <option value="Geografia">Geografia</option>
+                <option value="História">História</option>
+                <option value="Espanhol">Espanhol</option>
+              </select>
+            </div>
+            
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="fc-topic">Tópico / Conteúdo:</label>
+              <input type="text" id="fc-topic" placeholder="Ex: Genética, Eletrodinâmica, Climatologia" required>
+            </div>
+            
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="fc-question">Pergunta / Frente do Cartão:</label>
+              <input type="text" id="fc-question" placeholder="Ex: Qual é a função das mitocôndrias?" required>
+            </div>
+            
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="fc-answer">Resposta / Verso do Cartão:</label>
+              <textarea id="fc-answer" rows="4" placeholder="Ex: Geração de energia (ATP) por meio da respiração celular." required></textarea>
+            </div>
+            
+            <button type="submit" class="primary-btn" style="margin-top: 1.5rem; width: 100%;">
+              💾 Salvar Flashcard
+            </button>
+          </form>
+        </div>
+
+        <!-- Reviewer Card Area -->
+        <div class="glass-panel flashcard-viewer">
+          <h3 style="color: white; position: absolute; top: 1.5rem; left: 2rem;">Revisão Espaçada</h3>
+          <div style="position: absolute; top: 1.5rem; right: 2rem; color: var(--text-muted); font-size: 0.85rem;" id="fc-counter">
+            Card 0 de 0
+          </div>
+
+          <!-- Filters for active review -->
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; margin-bottom: 0.75rem; width: 100%; max-width: 450px;">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 0.25rem;">
+              <label style="font-size: 0.7rem; font-weight: bold; color: var(--text-muted); text-align: left;">Filtrar Matéria:</label>
+              <select id="fc-filter-subject" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; padding: 0.4rem; border-radius: 4px; font-size: 0.8rem; font-family: inherit; width: 100%;">
+                <option value="all">Todas as Matérias</option>
+                <option value="Biologia">Biologia</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Português">Português</option>
+                <option value="Literatura">Literatura</option>
+                <option value="Redação">Redação</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+                <option value="Geografia">Geografia</option>
+                <option value="História">História</option>
+                <option value="Espanhol">Espanhol</option>
+              </select>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 0.25rem;">
+              <label style="font-size: 0.7rem; font-weight: bold; color: var(--text-muted); text-align: left;">Buscar por Conteúdo:</label>
+              <input type="text" id="fc-filter-topic" placeholder="🔍 Ex: Genética..." style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; padding: 0.4rem; border-radius: 4px; font-size: 0.8rem; font-family: inherit; width: 100%;">
+            </div>
+          </div>
+
+          <!-- Flipcard Core UI -->
+          <div class="card-scene" id="flashcard-click-scene">
+            <div class="flashcard-3d" id="flashcard-3d-element">
+              
+              <!-- Front Face -->
+              <div class="card-face front">
+                <div class="card-face-header">
+                  <span id="fc-view-subject">BIOLOGIA</span>
+                  <span>FRENTE</span>
+                </div>
+                <div class="card-content-text" id="fc-view-question">
+                  Adicione um flashcard para começar a revisar!
+                </div>
+                <div class="card-hint">
+                  💡 Clique no cartão para revelar a resposta
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="card-face back">
+                <div class="card-face-header">
+                  <span>RESPOSTA</span>
+                  <span>VERSO</span>
+                </div>
+                <div class="card-content-text" id="fc-view-answer">
+                  A resposta aparecerá aqui.
+                </div>
+                <div class="card-hint">
+                  Avalie o nível de dificuldade abaixo!
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Evaluation Buttons -->
+          <div class="review-actions" id="fc-actions-container" style="display: none;">
+            <button class="review-btn hard" data-score="hard">🔴 Difícil</button>
+            <button class="review-btn medium" data-score="medium">🟡 Médio</button>
+            <button class="review-btn easy" data-score="easy">🟢 Fácil</button>
+          </div>
+          
+          <div id="no-cards-message" style="color: var(--text-secondary); text-align: center; display: none;">
+            🎉 Todos os flashcards foram revisados por hoje! Continue criando mais para solidificar seus estudos.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BANCO DE TOPICOS -->
+    <div id="tab-topicos" class="tab-content">
+      <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <h2 style="font-size: 1.8rem; color: white;">📈 Banco de Tópicos Oficial UFRGS</h2>
+          <p style="color: var(--text-secondary); margin-top: 0.25rem;">Navegue pela lista geral de conteúdos do edital e visualize seu percentual de cumprimento individualizado por disciplina.</p>
+        </div>
+        <div class="form-group" style="width: 300px;">
+          <input type="text" id="topics-search-input" placeholder="🔍 Pesquisar tópicos do edital..." style="padding: 0.5rem 1rem;">
+        </div>
+      </div>
+
+      <div class="topics-browser">
+        <!-- Sidebar containing Subjects -->
+        <div class="subjects-sidebar" id="subjects-sidebar-container">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+
+        <!-- Right Side details view -->
+        <div class="topics-details-view glass-panel">
+          <div class="topics-details-header">
+            <h3 style="color: white; font-size: 1.4rem;" id="selected-subject-title">Biologia</h3>
+            <span class="subject-progress-badge" id="selected-subject-progress-pct" style="font-size: 1rem; padding: 0.3rem 0.7rem; background: var(--color-biologia); color: white;">0%</span>
+          </div>
+
+          <div class="topics-scrollable-area" id="selected-subject-topics-container">
+            <!-- Rendered dynamically by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SETTINGS & BACKUP -->
+    <div id="tab-configuracoes" class="tab-content">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.8rem; color: white;">⚙️ Ajustes e Segurança de Dados</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.25rem;">Importe, exporte ou redefina o progresso de seus estudos para garantir total controle sobre sua rotina.</p>
+      </div>
+
+      <div class="settings-panel">
+        <div class="glass-panel" style="padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+          <h3 style="color: white; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Backup do Cronograma</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Seu progresso é gravado de forma 100% local no seu navegador. Se você quiser trocar de computador, transferir os dados para o seu tablet ou simplesmente ter uma cópia de segurança, use as ferramentas abaixo.
+          </p>
+          <div style="display: flex; gap: 1rem;">
+            <button class="primary-btn" id="export-btn" style="flex: 1;">📤 Exportar Progresso</button>
+            <button class="primary-btn" id="import-btn-trigger" style="flex: 1; background: var(--bg-tertiary); border: 1px solid var(--glass-border);">📥 Importar Progresso</button>
+            <input type="file" id="import-file-input" style="display: none;" accept=".json">
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+          <h3 style="color: #ef4444; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Zerar Sistema</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Apague todo o progresso atualizado dos tópicos e das leituras obrigatórias para reiniciar seu ciclo de estudos do zero. Esta operação é irreversível!
+          </p>
+          <button class="primary-btn" id="reset-system-btn" style="background: linear-gradient(135deg, #dc2626, #ef4444); border: none; align-self: flex-start;">💥 Apagar Todos os Dados</button>
+        </div>
+      </div>
+
+      <!-- Explaining tablet usage -->
+      <div class="glass-panel tablet-guide">
+        <h3>📱 Como Usar este Cronograma no seu Tablet</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Como este sistema é totalmente cliente-side (HTML/CSS/JS), existem duas formas simples e práticas de abri-lo e utilizá-lo no seu tablet ou celular mantendo o progresso:
+        </p>
+
+        <div class="guide-steps">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-title">Compartilhamento em Rede Local (Mesmo Wi-Fi)</div>
+            <div class="step-desc">
+              Você pode iniciar um servidor web leve no seu computador e acessá-lo pelo tablet:
+              <br>1. Abra um terminal no seu computador na pasta do projeto e digite:
+              <br><span class="code-box">npx http-server</span>
+              <br>2. O terminal mostrará um endereço IP local como <code>http://192.168.1.50:8080</code>.
+              <br>3. Abra o navegador do seu tablet e digite exatamente este endereço para usar a aplicação em tempo real!
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-title">Hospedagem Gratuita na Nuvem (Recomendado)</div>
+            <div class="step-desc">
+              Você pode hospedar os arquivos gratuitamente em serviços de hospedagem estática como o <strong>GitHub Pages</strong>, <strong>Vercel</strong> ou <strong>Netlify</strong>:
+              <br>1. Crie uma conta gratuita em qualquer um desses serviços.
+              <br>2. Arraste a pasta <code>cronograma-ufrgs</code> para o painel de upload do serviço.
+              <br>3. Você receberá um link público seguro (ex: <code>meu-cronograma.vercel.app</code>) para acessar seus estudos de qualquer lugar do mundo!
+              <br><small>💡 <em>Dica: Para sincronizar os dados entre os aparelhos, basta exportar o progresso em um e importar no outro usando a ferramenta de backup acima!</em></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FLOATING POMODORO TIMER WIDGET -->
+  <div class="floating-pomodoro glass-panel" id="pomodoro-widget">
+    <div class="pomodoro-header" id="pomodoro-toggle-collapse">
+      <h4>⚡ FOCO POMODORO</h4>
+      <span id="pomo-collapse-icon">▼</span>
+    </div>
+    
+    <div id="pomodoro-expanded-content" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%;">
+      <div class="pomodoro-time" id="pomo-timer-display">25:00</div>
+      
+      <div class="pomodoro-controls">
+        <button class="pomo-btn" id="pomo-play-btn" title="Iniciar/Pausar">▶️</button>
+        <button class="pomo-btn" id="pomo-reset-btn" title="Reiniciar">🔄</button>
+        <button class="pomo-btn" id="pomo-mode-btn" title="Alternar Modo (Foco / Pausa)">⏱️</button>
+      </div>
+
+      <div class="pomo-audio-toggle">
+        <span>Som ambiente:</span>
+        <select class="pomo-audio-select" id="pomo-ambient-sound">
+          <option value="none">Silencioso</option>
+          <option value="rain">Chuva Relaxante</option>
+          <option value="lofi">Lofi Beats (Sintético)</option>
+          <option value="white">Ruído Branco</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading JS Scripts -->
+  <script src="topics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
